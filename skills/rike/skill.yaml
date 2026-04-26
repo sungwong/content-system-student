@@ -1,0 +1,50 @@
+name: rike
+version: 1.1.0
+description: |
+  系列写作助手 - 管理系列文章（日课/专栏/连载）的写作流程
+  自动获取最新编号、生成标准格式开头、创建正确文件名
+  路径和格式通过 ~/.baoyu-skills/rike/config.md 配置
+
+commands:
+  - name: latest
+    description: 获取最新编号
+    script: python3 rike.py latest
+
+  - name: next
+    description: 获取下一个编号
+    script: python3 rike.py next
+
+  - name: header
+    description: 生成标准开头
+    script: python3 rike.py header "{{keyword}}"
+    args:
+      - name: keyword
+        description: 文章关键词
+        required: true
+
+  - name: filename
+    description: 生成文件名
+    script: python3 rike.py filename "{{keyword}}"
+    args:
+      - name: keyword
+        description: 文章关键词
+        required: true
+
+  - name: write
+    description: 写一篇（基于用户提供的主题）
+    prompt: |
+      用户要写系列文章，主题是：{{topic}}
+
+      **写作规则：**
+      1. 先用 /rike next 获取下一个编号
+      2. 用 /rike header "关键词" 生成标准开头
+      3. 根据用户提供的主题写正文，围绕主题，不要偏题
+      4. 风格要求：参考 ~/.baoyu-skills/rike/config.md 中的写作规范
+      5. 写完后检查 AI 味（可调用 humanizer-zh skill）
+      6. 保存到配置的 SERIES_DIR 目录
+
+      用户输入：{{topic}}
+    args:
+      - name: topic
+        description: 文章主题或大纲
+        required: true
